@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lembaga Sosial — Materi & Kuis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1410;
+    --rust: #C4531A;
+    --gold: #D4A017;
+    --sage: #3D6B4F;
+    --muted: #7A6E5F;
+    --card-bg: #FFFDF8;
+    --border: #DDD5C5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--rust);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--rust); }
+
+  nav { display: flex; gap: 8px; }
+
+  nav button {
+    background: none;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  nav button:hover, nav button.active {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: #fff;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 72px 32px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border: 80px solid rgba(196,83,26,0.12);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 240px; height: 240px;
+    border: 60px solid rgba(212,160,23,0.1);
+    border-radius: 50%;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--rust);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 36px;
+    color: rgba(245,240,232,0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover { background: #A8441A; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(245,240,232,0.4);
+    padding: 14px 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--cream); background: rgba(245,240,232,0.08); }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* MATERI PAGE */
+  .materi-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 3px;
+    background: var(--rust);
+    border-radius: 2px;
+  }
+
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .toc-title {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 4px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.85);
+  }
+
+  .toc-item:hover { background: var(--rust); border-color: var(--rust); color: #fff; }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .toc-item:hover .toc-num { color: rgba(255,255,255,0.7); }
+
+  /* CONTENT SECTIONS */
+  .content-section {
+    margin-bottom: 56px;
+    scroll-margin-top: 80px;
+  }
+
+  .content-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-num {
+    background: var(--rust);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .content-section p {
+    color: #3A3028;
+    line-height: 1.8;
+    font-size: 0.97rem;
+    margin-bottom: 16px;
+  }
+
+  .highlight-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rust);
+    border-radius: 0 6px 6px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .highlight-box p { margin: 0; font-style: italic; }
+
+  /* DEFINITION CARDS */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .def-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .def-card-author {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--rust);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .def-card p { font-size: 0.92rem; line-height: 1.7; color: #3A3028; margin: 0; }
+
+  /* FUNCTION / FEATURE LIST */
+  .feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .feature-list li {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .feature-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--rust);
+    color: #fff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .feature-list li span { font-size: 0.9rem; line-height: 1.6; }
+
+  /* INSTITUTION CARDS */
+  .institution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+  }
+
+  .institution-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .institution-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,20,16,0.1);
+  }
+
+  .institution-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .institution-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .institution-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .institution-body {
+    padding: 18px 24px;
+  }
+
+  .institution-body p { font-size: 0.88rem; line-height: 1.7; color: #3A3028; margin-bottom: 12px; }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    background: rgba(196,83,26,0.1);
+    color: var(--rust);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(196,83,26,0.2);
+  }
+
+  /* KUIS PAGE */
+  .kuis-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+
+  .kuis-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .kuis-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .kuis-header p { color: var(--muted); font-size: 0.97rem; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rust), var(--gold));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 2px 12px rgba(26,20,16,0.06);
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-category {
+    display: inline-block;
+    background: rgba(61,107,79,0.1);
+    color: var(--sage);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(61,107,79,0.2);
+    margin-bottom: 20px;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.18s;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--rust);
+    background: rgba(196,83,26,0.04);
+  }
+
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    background: var(--border);
+    color: var(--muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--rust);
+    color: #fff;
+  }
+
+  .option-btn.correct {
+    border-color: var(--sage);
+    background: rgba(61,107,79,0.08);
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--sage);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: #C0392B;
+    background: rgba(192,57,43,0.06);
+  }
+
+  .option-btn.wrong .option-letter {
+    background: #C0392B;
+    color: #fff;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  /* FEEDBACK */
+  .feedback-box {
+    display: none;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: rgba(61,107,79,0.1); border: 1px solid rgba(61,107,79,0.3); color: #2D5238; }
+  .feedback-box.wrong { background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.2); color: #922B21; }
+  .feedback-box strong { display: block; margin-bottom: 4px; }
+
+  .next-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .next-btn.show { display: inline-block; }
+  .next-btn:hover { background: var(--rust); transform: translateY(-1px); }
+
+  /* RESULT */
+  .result-card {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(26,20,16,0.08);
+  }
+
+  .result-card.show { display: block; animation: fadeIn 0.4s ease; }
+
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+    margin: 16px 0;
+  }
+
+  .result-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .result-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+
+  .result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; display: block; }
+  .stat-num.green { color: var(--sage); }
+  .stat-num.red { color: #C0392B; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .retry-btn {
+    background: var(--rust);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    margin-right: 12px;
+    transition: all 0.2s;
+  }
+
+  .retry-btn:hover { background: #A8441A; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.82rem;
+    margin-top: 64px;
+  }
+
+  footer strong { color: var(--cream); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header-inner { padding: 14px 20px; }
+    .hero { padding: 48px 20px 56px; }
+    .materi-container, .kuis-container { padding: 40px 20px; }
+    .question-card { padding: 24px 20px; }
+    .def-grid, .feature-list, .institution-grid { grid-template-columns: 1fr; }
+    nav button { padding: 7px 14px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Sosial<span>Edu</span></div>
+    <nav>
+      <button class="active" onclick="showPage('home')">Beranda</button>
+      <button onclick="showPage('materi')">Materi</button>
+      <button onclick="showPage('kuis')">Kuis</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">Ilmu Pengetahuan Sosial</div>
+    <h1>Lembaga <em>Sosial</em><br>dalam Masyarakat</h1>
+    <p>Pelajari konsep, fungsi, dan jenis-jenis lembaga sosial yang membentuk tatanan kehidupan bermasyarakat. Kemudian uji pemahamanmu dengan kuis interaktif.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('materi')">Mulai Belajar →</button>
+      <button class="btn-secondary" onclick="showPage('kuis')">Langsung Kuis</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATERI PAGE -->
+<div id="page-materi" class="page">
+  <div class="materi-container">
+    <div class="section-label">
+      <h2>Materi Lembaga Sosial</h2>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">📚 Daftar Materi</div>
+      <div class="toc-item" onclick="scrollTo('sec1')"><span class="toc-num">1</span> Pengertian Lembaga Sosial</div>
+      <div class="toc-item" onclick="scrollTo('sec2')"><span class="toc-num">2</span> Ciri-Ciri Lembaga Sosial</div>
+      <div class="toc-item" onclick="scrollTo('sec3')"><span class="toc-num">3</span> Fungsi Lembaga Sosial</div>
+      <div class="toc-item" onclick="scrollTo('sec4')"><span class="toc-num">4</span> Jenis-Jenis Lembaga Sosial</div>
+      <div class="toc-item" onclick="scrollTo('sec5')"><span class="toc-num">5</span> Proses Pembentukan</div>
+      <div class="toc-item" onclick="scrollTo('sec6')"><span class="toc-num">6</span> Hubungan Antar Lembaga</div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="content-section" id="sec1">
+      <h3><span class="section-num">01</span> Pengertian Lembaga Sosial</h3>
+      <p>Lembaga sosial adalah suatu sistem norma dan tata cara yang terorganisasi untuk mengatur perilaku manusia guna memenuhi kebutuhan pokok masyarakat. Lembaga sosial lahir dari kebutuhan masyarakat akan keteraturan dan kepastian dalam kehidupan bersama.</p>
+      <div class="highlight-box">
+        <p>Lembaga sosial merupakan himpunan norma-norma dari segala tingkatan yang berkisar pada suatu kebutuhan pokok dalam kehidupan masyarakat.</p>
+      </div>
+      <p>Berikut definisi lembaga sosial menurut beberapa ahli:</p>
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="def-card-author">Koentjaraningrat</div>
+          <p>Suatu sistem tata kelakuan dan hubungan yang berpusat pada aktivitas-aktivitas untuk memenuhi kompleks kebutuhan khusus dalam kehidupan masyarakat.</p>
+        </div>
+        <div class="def-card">
+          <div class="def-card-author">Soerjono Soekanto</div>
+          <p>Himpunan norma-norma dari segala tingkatan yang berkisar pada suatu kebutuhan pokok di dalam kehidupan masyarakat.</p>
+        </div>
+        <div class="def-card">
+          <div class="def-card-author">Paul B. Horton</div>
+          <p>Suatu sistem norma untuk mencapai suatu tujuan atau kegiatan yang oleh masyarakat dipandang penting, atau serangkaian norma yang dikelompokkan sekitar kebutuhan pokok masyarakat.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="content-section" id="sec2">
+      <h3><span class="section-num">02</span> Ciri-Ciri Lembaga Sosial</h3>
+      <p>Lembaga sosial memiliki karakteristik tertentu yang membedakannya dari kelompok sosial biasa. Gillin dan Gillin mengidentifikasi ciri-ciri utama lembaga sosial sebagai berikut:</p>
+      <ul class="feature-list">
+        <li><div class="feature-icon">1</div><span><strong>Memiliki Simbol</strong> — Setiap lembaga sosial memiliki lambang atau simbol sebagai identitas, seperti cincin pernikahan untuk lembaga keluarga.</span></li>
+        <li><div class="feature-icon">2</div><span><strong>Memiliki Tradisi</strong> — Lembaga sosial dilengkapi adat istiadat dan tradisi yang telah disepakati bersama sebagai pedoman perilaku.</span></li>
+        <li><div class="feature-icon">3</div><span><strong>Usia Lebih Lama</strong> — Lembaga sosial memiliki usia yang lebih panjang dibanding kelompok sosial biasa karena telah teruji oleh waktu.</span></li>
+        <li><div class="feature-icon">4</div><span><strong>Memiliki Tujuan</strong> — Setiap lembaga sosial didirikan untuk memenuhi kebutuhan tertentu dalam masyarakat.</span></li>
+        <li><div class="feature-icon">5</div><span><strong>Memiliki Nilai</strong> — Terdapat seperangkat nilai dan norma yang menjadi pegangan bagi anggota lembaga.</span></li>
+        <li><div class="feature-icon">6</div><span><strong>Memiliki Dokumen</strong> — Lembaga sosial formal biasanya dilengkapi dokumen tertulis seperti undang-undang atau aturan tertulis.</span></li>
+      </ul>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="content-section" id="sec3">
+      <h3><span class="section-num">03</span> Fungsi Lembaga Sosial</h3>
+      <p>Lembaga sosial memiliki dua jenis fungsi utama dalam kehidupan masyarakat, yaitu fungsi manifes dan fungsi laten.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0;">
+        <div class="highlight-box" style="border-left-color: var(--sage);">
+          <p><strong style="color:var(--sage); font-style:normal; display:block; margin-bottom:8px;">Fungsi Manifes</strong>Fungsi yang disadari dan diakui oleh anggota masyarakat. Contoh: keluarga berfungsi melahirkan dan merawat anak.</p>
+        </div>
+        <div class="highlight-box" style="border-left-color: var(--gold);">
+          <p><strong style="color:#9A6E0A; font-style:normal; display:block; margin-bottom:8px;">Fungsi Laten</strong>Fungsi yang tidak disadari atau tidak diakui oleh masyarakat. Contoh: lembaga pendidikan secara tidak langsung membangun jejaring sosial.</p>
+        </div>
+      </div>
+      <p>Secara umum, fungsi lembaga sosial meliputi:</p>
+      <ul class="feature-list">
+        <li><div class="feature-icon">✓</div><span>Memberikan pedoman perilaku kepada masyarakat dalam berbagai situasi kehidupan.</span></li>
+        <li><div class="feature-icon">✓</div><span>Menjaga keutuhan masyarakat dan menciptakan integrasi sosial.</span></li>
+        <li><div class="feature-icon">✓</div><span>Memberikan pegangan dalam melakukan pengendalian sosial.</span></li>
+        <li><div class="feature-icon">✓</div><span>Memenuhi kebutuhan pokok masyarakat secara terstruktur.</span></li>
+      </ul>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="content-section" id="sec4">
+      <h3><span class="section-num">04</span> Jenis-Jenis Lembaga Sosial</h3>
+      <p>Terdapat lima jenis lembaga sosial utama yang dikenal dalam ilmu sosiologi. Masing-masing memiliki peran dan fungsi yang khas:</p>
+      <div class="institution-grid">
+
+        <div class="institution-card">
+          <div class="institution-header">
+            <div class="institution-icon" style="background:rgba(196,83,26,0.1);">🏠</div>
+            <div>
+              <h4>Lembaga Keluarga</h4>
+              <small style="color:var(--muted); font-size:0.8rem;">Institusi Pertama</small>
+            </div>
+          </div>
+          <div class="institution-body">
+            <p>Lembaga sosial paling dasar dan pertama yang dikenal manusia. Keluarga terbentuk melalui ikatan perkawinan dan hubungan darah.</p>
+            <p><strong>Fungsi utama:</strong> Reproduksi, sosialisasi, afeksi, perlindungan, dan pengaturan seksual.</p>
+            <div class="tag-list">
+              <span class="tag">Primer</span>
+              <span class="tag">Nuklir</span>
+              <span class="tag">Besar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="institution-card">
+          <div class="institution-header">
+            <div class="institution-icon" style="background:rgba(61,107,79,0.1);">🕌</div>
+            <div>
+              <h4>Lembaga Agama</h4>
+              <small style="color:var(--muted); font-size:0.8rem;">Institusi Spiritual</small>
+            </div>
+          </div>
+          <div class="institution-body">
+            <p>Sistem norma dan tata cara yang mengatur hubungan manusia dengan Tuhan serta perilaku manusia dalam konteks keagamaan.</p>
+            <p><strong>Fungsi utama:</strong> Pedoman hidup, penguat nilai moral, kontrol sosial, dan solidaritas kelompok.</p>
+            <div class="tag-list">
+              <span class="tag">Ritual</span>
+              <span class="tag">Kepercayaan</span>
+              <span class="tag">Moral</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="institution-card">
+          <div class="institution-header">
+            <div class="institution-icon" style="background:rgba(212,160,23,0.1);">📚</div>
+            <div>
+              <h4>Lembaga Pendidikan</h4>
+              <small style="color:var(--muted); font-size:0.8rem;">Institusi Pengetahuan</small>
+            </div>
+          </div>
+          <div class="institution-body">
+            <p>Wadah terorganisir untuk proses transfer ilmu pengetahuan, nilai, dan keterampilan dari satu generasi ke generasi berikutnya.</p>
+            <p><strong>Fungsi utama:</strong> Sosialisasi, transmisi budaya, seleksi sosial, dan pengembangan SDM.</p>
+            <div class="tag-list">
+              <span class="tag">Formal</span>
+              <span class="tag">Informal</span>
+              <span class="tag">Nonformal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="institution-card">
+          <div class="institution-header">
+            <div class="institution-icon" style="background:rgba(26,20,16,0.08);">⚖️</div>
+            <div>
+              <h4>Lembaga Politik</h4>
+              <small style="color:var(--muted); font-size:0.8rem;">Institusi Kekuasaan</small>
+            </div>
+          </div>
+          <div class="institution-body">
+            <p>Sistem norma yang mengatur kekuasaan, pemerintahan, dan distribusi sumber daya dalam masyarakat.</p>
+            <p><strong>Fungsi utama:</strong> Pemeliharaan ketertiban, perlindungan warga, dan pengambilan keputusan kolektif.</p>
+            <div class="tag-list">
+              <span class="tag">Negara</span>
+              <span class="tag">Pemerintah</span>
+              <span class="tag">Hukum</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="institution-card">
+          <div class="institution-header">
+            <div class="institution-icon" style="background:rgba(196,83,26,0.08);">💰</div>
+            <div>
+              <h4>Lembaga Ekonomi</h4>
+              <small style="color:var(--muted); font-size:0.8rem;">Institusi Mata Pencaharian</small>
+            </div>
+          </div>
+          <div class="institution-body">
+            <p>Pranata yang mengatur kegiatan produksi, distribusi, dan konsumsi barang serta jasa dalam masyarakat.</p>
+            <p><strong>Fungsi utama:</strong> Pemenuhan kebutuhan materi, pengaturan kerja, dan distribusi kekayaan.</p>
+            <div class="tag-list">
+              <span class="tag">Produksi</span>
+              <span class="tag">Distribusi</span>
+              <span class="tag">Konsumsi</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="content-section" id="sec5">
+      <h3><span class="section-num">05</span> Proses Pembentukan Lembaga Sosial</h3>
+      <p>Lembaga sosial tidak terbentuk secara tiba-tiba, melainkan melalui proses yang disebut <strong>institutionalization</strong> (pelembagaan). Proses ini terjadi ketika norma-norma kemasyarakatan mengalami internalisasi dan diterima sebagai bagian dari kehidupan sehari-hari.</p>
+      <div class="highlight-box">
+        <p>Proses pelembagaan dimulai dari norma yang tidak disengaja muncul, kemudian mendapat dukungan masyarakat, lalu dikenal dan diakui, dan akhirnya menjadi bagian dari lembaga sosial yang baku.</p>
+      </div>
+      <p>Tahapan proses pelembagaan meliputi: (1) munculnya kebiasaan atau usage, (2) berkembang menjadi folkways, (3) menjadi mores atau tata kelakuan, dan (4) akhirnya terkodifikasi sebagai customs atau adat istiadat yang mengikat.</p>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="content-section" id="sec6">
+      <h3><span class="section-num">06</span> Hubungan Antar Lembaga Sosial</h3>
+      <p>Kelima lembaga sosial utama tidak berdiri sendiri — mereka saling berkaitan dan mempengaruhi satu sama lain. Hubungan ini bisa bersifat:</p>
+      <ul class="feature-list">
+        <li><div class="feature-icon">↔</div><span><strong>Komplementer</strong> — Saling melengkapi, seperti keluarga dan lembaga pendidikan dalam membentuk kepribadian anak.</span></li>
+        <li><div class="feature-icon">↔</div><span><strong>Integratif</strong> — Bersama-sama menciptakan keteraturan sosial, seperti lembaga agama dan hukum dalam menegakkan moral.</span></li>
+        <li><div class="feature-icon">↔</div><span><strong>Konflik</strong> — Kadang terjadi benturan kepentingan, seperti antara lembaga ekonomi dan lembaga lingkungan.</span></li>
+      </ul>
+      <p style="margin-top:16px;">Pemahaman tentang keterkaitan antar lembaga sosial sangat penting untuk memahami dinamika perubahan sosial dalam masyarakat modern.</p>
+
+      <div style="margin-top:32px; text-align:center;">
+        <button class="btn-primary" style="font-size:1rem; padding:16px 40px;" onclick="showPage('kuis')">Uji Pemahamanmu → Mulai Kuis</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- KUIS PAGE -->
+<div id="page-kuis" class="page">
+  <div class="kuis-container">
+    <div class="kuis-header">
+      <h2>Kuis Lembaga Sosial</h2>
+      <p>15 pertanyaan pilihan ganda untuk menguji pemahamanmu tentang lembaga sosial.</p>
+    </div>
+
+    <div id="kuis-content">
+      <div class="progress-info">
+        <span id="q-counter">Soal 1 dari 15</span>
+        <span id="score-counter">Nilai: 0</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-bar" style="width: 6.67%"></div>
+      </div>
+
+      <div class="question-card" id="question-card">
+        <div class="q-category" id="q-category">Pengertian</div>
+        <div class="q-text" id="q-text"></div>
+        <ul class="options-list" id="options-list"></ul>
+        <div class="feedback-box" id="feedback-box"></div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya →</button>
+      </div>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <div style="font-size:3rem;">🎓</div>
+      <div class="result-score" id="final-score">0</div>
+      <div class="result-label" id="result-label">Selesai!</div>
+      <p id="result-desc"></p>
+      <div class="result-stats">
+        <div class="stat">
+          <span class="stat-num green" id="correct-count">0</span>
+          <div class="stat-label">Benar</div>
+        </div>
+        <div class="stat">
+          <span class="stat-num red" id="wrong-count">0</span>
+          <div class="stat-label">Salah</div>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="pct-count" style="color:var(--rust)">0%</span>
+          <div class="stat-label">Persentase</div>
+        </div>
+      </div>
+      <button class="retry-btn" onclick="restartKuis()">Ulangi Kuis</button>
+      <button class="btn-secondary" style="color:var(--ink); border-color:var(--border); padding:14px 28px; border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.93rem; font-weight:500; transition:all 0.2s;" onclick="showPage('materi')">Kembali ke Materi</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong>SosialEdu</strong> — Media Belajar Lembaga Sosial Interaktif
+</footer>
+
+<script>
+const questions = [
+  {
+    category: "Pengertian",
+    text: "Menurut Soerjono Soekanto, lembaga sosial adalah himpunan norma-norma dari segala tingkatan yang berkisar pada...",
+    options: ["Kebudayaan dan tradisi suatu bangsa", "Suatu kebutuhan pokok dalam kehidupan masyarakat", "Aturan hukum yang berlaku di negara", "Kumpulan nilai moral dan etika"],
+    answer: 1,
+    explanation: "Soerjono Soekanto mendefinisikan lembaga sosial sebagai himpunan norma-norma dari segala tingkatan yang berkisar pada suatu kebutuhan pokok dalam kehidupan masyarakat."
+  },
+  {
+    category: "Ciri-Ciri",
+    text: "Cincin pernikahan merupakan contoh dari ciri lembaga sosial berupa...",
+    options: ["Memiliki tradisi", "Memiliki dokumen tertulis", "Memiliki simbol", "Memiliki tujuan"],
+    answer: 2,
+    explanation: "Cincin pernikahan adalah simbol yang dimiliki oleh lembaga keluarga. Setiap lembaga sosial memiliki lambang atau simbol sebagai identitasnya."
+  },
+  {
+    category: "Fungsi",
+    text: "Fungsi lembaga sosial yang disadari dan diakui oleh anggota masyarakat disebut fungsi...",
+    options: ["Laten", "Manifes", "Eksplisit", "Implisit"],
+    answer: 1,
+    explanation: "Fungsi manifes adalah fungsi yang disadari dan diakui oleh anggota masyarakat, sedangkan fungsi laten adalah fungsi yang tidak disadari atau tidak diakui."
+  },
+  {
+    category: "Jenis Lembaga",
+    text: "Lembaga sosial yang pertama kali dikenal manusia sejak lahir adalah...",
+    options: ["Lembaga pendidikan", "Lembaga agama", "Lembaga keluarga", "Lembaga ekonomi"],
+    answer: 2,
+    explanation: "Lembaga keluarga adalah lembaga sosial paling dasar dan pertama yang dikenal manusia, karena sejak lahir manusia sudah berada dalam lingkungan keluarga."
+  },
+  {
+    category: "Lembaga Pendidikan",
+    text: "Fungsi utama lembaga pendidikan yang berkaitan dengan pemindahan nilai dan budaya dari satu generasi ke generasi berikutnya disebut...",
+    options: ["Fungsi seleksi sosial", "Fungsi transmisi budaya", "Fungsi reproduksi", "Fungsi afeksi"],
+    answer: 1,
+    explanation: "Transmisi budaya adalah fungsi lembaga pendidikan untuk memindahkan (mentransfer) ilmu pengetahuan, nilai, dan budaya dari satu generasi ke generasi selanjutnya."
+  },
+  {
+    category: "Proses Pembentukan",
+    text: "Proses terbentuknya lembaga sosial dari norma-norma yang telah mengalami internalisasi disebut...",
+    options: ["Sosialisasi", "Institusionalisasi", "Internalisasi", "Akulturasi"],
+    answer: 1,
+    explanation: "Institutionalization (pelembagaan) adalah proses terbentuknya lembaga sosial di mana norma-norma kemasyarakatan mengalami internalisasi dan diterima sebagai bagian dari kehidupan sehari-hari."
+  },
+  {
+    category: "Lembaga Agama",
+    text: "Salah satu fungsi lembaga agama dalam masyarakat adalah sebagai penguat nilai moral. Hal ini termasuk dalam fungsi...",
+    options: ["Laten", "Manifes", "Destruktif", "Adaptif"],
+    answer: 1,
+    explanation: "Penguatan nilai moral oleh lembaga agama merupakan fungsi manifes karena disadari dan diakui oleh masyarakat sebagai tujuan utama lembaga agama."
+  },
+  {
+    category: "Jenis Lembaga",
+    text: "Kegiatan produksi, distribusi, dan konsumsi barang serta jasa diatur oleh...",
+    options: ["Lembaga politik", "Lembaga keluarga", "Lembaga pendidikan", "Lembaga ekonomi"],
+    answer: 3,
+    explanation: "Lembaga ekonomi adalah pranata yang mengatur kegiatan produksi, distribusi, dan konsumsi barang serta jasa dalam masyarakat."
+  },
+  {
+    category: "Lembaga Politik",
+    text: "Berikut yang BUKAN merupakan fungsi lembaga politik adalah...",
+    options: ["Pemeliharaan ketertiban", "Perlindungan warga negara", "Pengambilan keputusan kolektif", "Pengaturan hubungan manusia dengan Tuhan"],
+    answer: 3,
+    explanation: "Pengaturan hubungan manusia dengan Tuhan adalah fungsi lembaga agama, bukan lembaga politik. Fungsi lembaga politik mencakup pemeliharaan ketertiban, perlindungan warga, dan pengambilan keputusan kolektif."
+  },
+  {
+    category: "Ciri-Ciri",
+    text: "Lembaga sosial formal biasanya dilengkapi dengan dokumen tertulis seperti undang-undang. Ciri ini disebut...",
+    options: ["Memiliki simbol", "Memiliki tradisi", "Memiliki dokumen", "Memiliki nilai"],
+    answer: 2,
+    explanation: "Salah satu ciri lembaga sosial formal adalah memiliki dokumen tertulis berupa undang-undang, anggaran dasar, atau aturan tertulis yang menjadi pedoman."
+  },
+  {
+    category: "Hubungan Antar Lembaga",
+    text: "Keluarga dan lembaga pendidikan yang saling bekerja sama dalam membentuk kepribadian anak merupakan contoh hubungan...",
+    options: ["Konflik", "Integratif", "Komplementer", "Kompetitif"],
+    answer: 2,
+    explanation: "Hubungan komplementer adalah hubungan saling melengkapi antar lembaga sosial. Keluarga dan pendidikan saling melengkapi dalam membentuk kepribadian anak."
+  },
+  {
+    category: "Jenis Lembaga",
+    text: "Pendidikan formal, nonformal, dan informal merupakan klasifikasi dari...",
+    options: ["Lembaga ekonomi", "Lembaga pendidikan", "Lembaga politik", "Lembaga agama"],
+    answer: 1,
+    explanation: "Lembaga pendidikan diklasifikasikan menjadi tiga jenis: formal (sekolah), nonformal (kursus, les), dan informal (pendidikan dalam keluarga dan masyarakat)."
+  },
+  {
+    category: "Proses Pembentukan",
+    text: "Urutan yang benar dalam proses pelembagaan adalah...",
+    options: ["Folkways → Usage → Mores → Customs", "Usage → Folkways → Mores → Customs", "Mores → Usage → Folkways → Customs", "Customs → Mores → Folkways → Usage"],
+    answer: 1,
+    explanation: "Proses pelembagaan berlangsung dari usage (kebiasaan) → folkways (kebiasaan rakyat) → mores (tata kelakuan) → customs (adat istiadat yang mengikat)."
+  },
+  {
+    category: "Fungsi",
+    text: "Lembaga sosial berfungsi memberikan pedoman kepada masyarakat tentang bagaimana mereka harus bertingkah laku. Ini merupakan fungsi...",
+    options: ["Pengendalian sosial", "Menjaga keutuhan masyarakat", "Memberikan pedoman perilaku", "Memenuhi kebutuhan pokok"],
+    answer: 2,
+    explanation: "Salah satu fungsi utama lembaga sosial adalah memberikan pedoman perilaku kepada masyarakat dalam berbagai situasi dan kondisi kehidupan."
+  },
+  {
+    category: "Pengertian",
+    text: "Menurut Paul B. Horton, lembaga sosial adalah suatu sistem norma untuk mencapai tujuan yang dianggap penting oleh masyarakat. Hal ini menunjukkan bahwa lembaga sosial bersifat...",
+    options: ["Individual dan bebas", "Kolektif dan berorientasi tujuan", "Acak dan tidak terstruktur", "Temporer dan mudah berubah"],
+    answer: 1,
+    explanation: "Definisi Horton menegaskan bahwa lembaga sosial bersifat kolektif (milik bersama) dan berorientasi tujuan (untuk memenuhi kebutuhan yang dianggap penting oleh masyarakat)."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let correct = 0;
+let wrong = 0;
+let answered = false;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('nav button').forEach((b, i) => {
+    b.classList.remove('active');
+    if (['home','materi','kuis'][i] === id) b.classList.add('active');
+  });
+  window.scrollTo(0, 0);
+  if (id === 'kuis') loadQuestion();
+}
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function loadQuestion() {
+  if (currentQ >= questions.length) { showResult(); return; }
+  answered = false;
+  const q = questions[currentQ];
+
+  document.getElementById('q-counter').textContent = `Soal ${currentQ + 1} dari ${questions.length}`;
+  document.getElementById('score-counter').textContent = `Nilai: ${score}`;
+  document.getElementById('progress-bar').style.width = ((currentQ + 1) / questions.length * 100) + '%';
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-text').textContent = q.text;
+
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.className = 'next-btn';
+  nextBtn.textContent = currentQ < questions.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil →';
+
+  const ol = document.getElementById('options-list');
+  ol.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="option-btn" onclick="selectAnswer(${i})">
+      <span class="option-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`;
+    ol.appendChild(li);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-box');
+
+  if (idx === q.answer) {
+    buttons[idx].classList.add('correct');
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = `<strong>✓ Benar!</strong>${q.explanation}`;
+    score += 10;
+    correct++;
+  } else {
+    buttons[idx].classList.add('wrong');
+    buttons[q.answer].classList.add('correct');
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = `<strong>✗ Kurang tepat.</strong>${q.explanation}`;
+    wrong++;
+  }
+
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQ++;
+  loadQuestion();
+}
+
+function showResult() {
+  document.getElementById('kuis-content').style.display = 'none';
+  const pct = Math.round((correct / questions.length) * 100);
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('wrong-count').textContent = wrong;
+  document.getElementById('pct-count').textContent = pct + '%';
+
+  let label, desc;
+  if (pct >= 87) { label = '🏆 Luar Biasa!'; desc = 'Kamu menguasai materi lembaga sosial dengan sangat baik. Pertahankan prestasimu!'; }
+  else if (pct >= 70) { label = '👍 Bagus!'; desc = 'Pemahamanmu tentang lembaga sosial sudah cukup baik. Terus belajar untuk menjadi lebih hebat!'; }
+  else if (pct >= 50) { label = '📖 Perlu Belajar'; desc = 'Pemahamanmu sudah ada, tapi masih perlu diperdalam. Coba baca ulang materinya!'; }
+  else { label = '💪 Jangan Menyerah!'; desc = 'Yuk pelajari kembali materi lembaga sosial lebih teliti. Kamu pasti bisa!'; }
+
+  document.getElementById('result-label').textContent = label;
+  document.getElementById('result-desc').textContent = desc;
+  document.getElementById('result-card').classList.add('show');
+}
+
+function restartKuis() {
+  currentQ = 0; score = 0; correct = 0; wrong = 0; answered = false;
+  document.getElementById('result-card').classList.remove('show');
+  document.getElementById('kuis-content').style.display = 'block';
+  loadQuestion();
+}
+
+// Init
+loadQuestion();
+</script>
+</body>
+</html>
